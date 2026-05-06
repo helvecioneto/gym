@@ -413,6 +413,7 @@ ol, ul { list-style: none; }
   position: relative;
   width: min(940px, 100%);
   max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -451,8 +452,9 @@ ol, ul { list-style: none; }
 
 .modal-body {
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 24px 26px;
-  max-height: calc(100vh - 40px);
+  min-height: 0;
 }
 .modal-header {
   display: flex; align-items: flex-start; justify-content: space-between;
@@ -596,12 +598,16 @@ ol, ul { list-style: none; }
 
 /* ─── Responsivo ──────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
+  .modal-overlay { padding: 10px; }
   .modal {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
     max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
   }
-  .modal-media { max-height: 280px; }
-  .modal-media img { max-height: 280px; }
+  .modal-media { min-height: 0; max-height: 240px; }
+  .modal-media img { max-height: 240px; }
+  .modal-body { padding-bottom: 28px; }
 }
 
 @media (max-width: 768px) {
